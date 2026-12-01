@@ -265,3 +265,6 @@
 .q-back .ic{width:16px;height:16px}
 .qa .qt-tab{color:#fff}
 .qa .q-person .av{display:inline-grid;place-items:center;color:#fff;font:800 13px/1 var(--b-font);white-space:normal;overflow:visible}
+.q-rolein{font:600 14px/1.2 var(--q-text);color:var(--q-ink2);text-align:center;border:0;border-bottom:2px dashed transparent;background:none;padding:2px 4px;width:min(240px,100%)}
+.q-rolein:focus{outline:none;border-bottom-color:var(--q-pink)}
+.q-stats.four{grid-template-columns:1fr 1fr}

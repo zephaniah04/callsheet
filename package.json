@@ -1,0 +1,19 @@
+{
+  "name": "callsheet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Callsheet: shoots, edits and payments tracker (Android app)",
+  "scripts": {
+    "build": "python3 build.py",
+    "sync": "python3 build.py && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/browser": "7.0.5",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/preferences": "7.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  }
+}

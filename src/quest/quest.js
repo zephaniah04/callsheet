@@ -297,22 +297,21 @@ function allClients(){ensureExtras();const m=new Map();
   S.clients.forEach(c=>{const k=c.name.toLowerCase();if(m.has(k)){const x=m.get(k);x.phone=x.phone||c.phone}else m.set(k,{name:c.name,phone:c.phone,jobs:0,manual:true})});
   return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name))}
 function profileA(){
-  ensureExtras();const p=me(),since=S.profile.since;
-  const shoots=S.shoots.filter(s=>s.crew.includes('me')&&s.date<new Date()&&s.date>=since).length;
-  const edits=S.edits.filter(e=>e.editor==='me'&&e.stage===5).length;
-  const mine=S.shoots.filter(s=>s.crew.includes('me')&&s.fee),rate=mine.length?Math.round(mine.reduce((a,s)=>a+s.fee,0)/mine.length):0;
+  const p=me(),st=myStats();
   return `<div class="grab"></div>
   <div class="q-prof">
     <label class="q-photo" style="${p.photo?`background-image:url(${p.photo});color:transparent`:''}" aria-label="Change photo">${esc(p.ini)}<span class="cam">${ic('camera')}</span><input type="file" accept="image/*" id="qPhotoIn"></label>
     <input class="q-namein" id="qNameIn" value="${esc(p.name==='You'?'':p.name)}" placeholder="Your name" aria-label="Your name" maxlength="30">
+    <input class="q-rolein" id="qRoleIn" value="${esc(p.role||'')}" placeholder="Your role" aria-label="Your role" maxlength="40">
     <span class="q-chip gold">Lv ${lvl(S.xp)} · ${rank(lvl(S.xp))}</span>
   </div>
-  <div class="q-stats">
-    <div class="q-stat"><b>${shoots}</b><span>Shoots done</span></div>
-    <div class="q-stat"><b>${edits}</b><span>Edits delivered</span></div>
-    <div class="q-stat"><b>${rate?inrS(rate):'–'}</b><span>Avg. rate</span></div>
+  <div class="q-stats four">
+    <div class="q-stat"><b>${st.days}</b><span>${st.days===1?'Day':'Days'} on Callsheet</span></div>
+    <div class="q-stat"><b>${st.shoots}</b><span>Shoots done</span></div>
+    <div class="q-stat"><b>${st.edits}</b><span>Edits delivered</span></div>
+    <div class="q-stat"><b>${st.upcoming}</b><span>Shoots coming up</span></div>
   </div>
-  <p class="qa-foot" style="text-align:center;margin:-4px 0 16px">Counting since you joined on ${fmtD(since)}</p>
+  <p class="qa-foot" style="text-align:center;margin:-4px 0 16px">Joined on ${fmtLong(st.since)}</p>
   <button class="q-link" data-a="team"><span class="ico" style="background:var(--q-blue);color:#fff">${ic('users')}</span><span><b>My team</b><span>${S.team.length-1} people you work with</span></span>${ic('chev')}</button>
   <button class="q-link" data-a="clients"><span class="ico" style="background:var(--q-pink);color:#fff">${ic('star')}</span><span><b>My clients</b><span>${allClients().length} clients</span></span>${ic('chev')}</button>
   <button class="q-link" data-a="settings"><span class="ico" style="background:var(--q-gold);color:var(--q-ink)">${ic('gear')}</span><span><b>Settings</b><span>Appearance and data</span></span>${ic('chev')}</button>`;
@@ -341,4 +340,4 @@ appA.addEventListener('change',e=>{
     rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=240,k=Math.max(s/img.width,s/img.height);c.width=c.height=s;const x=c.getContext('2d');x.drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);
       me().photo=c.toDataURL('image/jpeg',.82);renderSheetA();renderA(true);save();toast(appA,'Photo updated')};img.src=rd.result};rd.readAsDataURL(f)}
 });
-appA.addEventListener('input',e=>{if(e.target.id==='qNameIn'){const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const av=$('.qh-me',appA);if(av&&!p.photo)av.textContent=p.ini}});
+appA.addEventListener('input',e=>{if(e.target.id==='qRoleIn')setRole(e.target.value);if(e.target.id==='qNameIn'){setName(e.target.value);const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const av=$('.qh-me',appA);if(av&&!p.photo)av.textContent=p.ini}});

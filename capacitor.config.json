@@ -1,0 +1,10 @@
+{
+  "appId": "app.callsheet.tracker",
+  "appName": "Callsheet",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "force",
+    "backgroundColor": "#FAFAF9"
+  }
+}

@@ -1,0 +1,62 @@
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>Callsheet <span class="tag">One app · Clean and Quest modes</span></div>
+  </div>
+</header>
+<main>
+<section class="view">
+  <div class="wrap stage">
+    <div class="phone"><div class="host" id="host">
+      <div class="app qa" id="appA" hidden>
+        <div class="status"><span class="clk">9:41</span><span class="sig">5G <span class="bat"></span></span></div>
+        <div class="scr" id="qaScr"></div>
+        <nav class="qa-tabbar" id="qaTabs"></nav>
+        <div class="sheet-wrap" id="qaSheet" hidden><div class="scrim" data-a="close"></div><div class="sheet" id="qaSheetBody" role="dialog" aria-modal="true"></div></div>
+        <div class="fx" id="qaFx"></div>
+      </div>
+      <div class="app cl" id="appC" hidden>
+        <div class="status"><span class="clk">9:41</span><span class="sig">5G <span class="bat"></span></span></div>
+        <div class="scr" id="clScr"></div>
+        <nav class="cl-nav" id="clNav"></nav>
+        <div class="sheet-wrap" id="clSheet" hidden><div class="scrim" data-c="close"></div><div class="sheet" id="clSheetBody" role="dialog" aria-modal="true"></div></div>
+        <div class="fx"></div>
+      </div>
+      <div class="pk" id="picker" hidden>
+        <span class="pk-logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
+        <h2>Welcome to Callsheet</h2>
+        <p>Shoots, edits and payments in one place. How would you like the app to look?</p>
+        <div class="pk-opts">
+          <button class="pk-opt" data-pick="clean"><span class="pk-mini c"><i></i><i></i><i></i></span><span><b>Clean</b><span>Calm and simple. Lists, a calendar and your money at a glance.</span></span></button>
+          <button class="pk-opt" data-pick="quest"><span class="pk-mini q"><i></i><i></i><i></i></span><span><b>Quest</b><span>Your season as a game. Earn XP, beat edit bosses, collect bounties.</span></span></button>
+        </div>
+        <button class="pk-go" id="pkGo" disabled>Continue</button>
+        <small>You can switch any time in Settings → Appearance. Your data stays the same.</small>
+      </div>
+    </div></div>
+    <aside class="notes">
+      <div>
+        <div class="eyebrow">Callsheet</div>
+        <h2>One app, two modes</h2>
+      </div>
+      <p>The first time it opens, the app asks whether you want Clean or Quest. You can switch later from <b>Profile → Settings → Appearance</b> (tap your photo at the top right) and slide the switch. Clean also has a sun/moon switch for light and dark. Both modes read and write the same shoots, edits and payments, so nothing is lost when you switch.</p>
+      <div>
+        <h3>Try this</h3>
+        <ul class="try">
+          <li><i>1</i><span>Pick a mode on the welcome screen.</span></li>
+          <li><i>2</i><span>Add a booking with the <b>+</b> button, or tick a correction, or collect a payment.</span></li>
+          <li><i>3</i><span>Tap your <b>photo</b> at the top right, open Settings → Appearance and slide to the other mode. Your change is there too.</span></li>
+          <li><i>4</i><span>Reload the page. The app remembers your mode and your data.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>For now</h3>
+        <ul class="pl">
+          <li>Data and the chosen mode are saved on this device. Cloud sync comes with logins (phase 1b), so each person's choice and data follow them to any phone.</li>
+          <li>Both looks are placeholders for the redesigns you're planning.</li>
+        </ul>
+      </div>
+      <button class="reset" id="startOver">Start over (clear data and show the welcome screen)</button>
+    </aside>
+  </div>
+</section>
+</main>

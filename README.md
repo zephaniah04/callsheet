@@ -52,7 +52,7 @@ Order matters: CSS is frame → quest → clean → modes; JS is helpers → que
 ### Releasing a new version
 
 1. Bump `"version"` in `package.json` (for example `1.0.1`).
-2. Commit, then tag and push: `git tag v1.0.1 && git push origin v1.0.1`.
-3. The **Android APK** workflow builds `Callsheet-v1.0.1.apk`, signs it and publishes the release. Installed apps see the update next time they open.
+2. Merge to `main` (or push a matching tag `v1.0.1`).
+3. The **Android APK** workflow sees there is no release v1.0.1 yet, builds `Callsheet-v1.0.1.apk`, signs it and publishes the release. Installed apps see the update next time they open. Pushes to `main` that keep the same version build nothing new.
 
 Every release is signed with the same key, so updates install over the old app. The key is not in the repo: the workflow reads it from the `CALLSHEET_KEYSTORE_B64` and `CALLSHEET_KEYSTORE_PASSWORD` repository secrets. Never replace it with a different key, or phones will refuse the update and the app would have to be reinstalled (losing its data).

@@ -149,14 +149,13 @@ function renderSheetC(first){
 }
 /* ---------- profile: about you, stats, then one button per area ---------- */
 function profileC(){
-  const p=me(),since=S.profile.since;
-  const shoots=S.shoots.filter(s=>s.crew.includes('me')&&s.date<new Date()&&s.date>=since).length;
-  const edits=S.edits.filter(e=>e.editor==='me'&&e.stage===5).length;
-  const mine=S.shoots.filter(s=>s.crew.includes('me')&&s.fee),rate=mine.length?Math.round(mine.reduce((a,s)=>a+s.fee,0)/mine.length):0;
+  const p=me(),st=myStats();
   return `<div class="grab"></div>
   <div class="cl-prof"><label class="cl-photo" style="${p.photo?`background-image:url(${p.photo});color:transparent`:''}" aria-label="Change photo">${esc(p.ini)}<span class="cam">${ic('camera')}</span><input type="file" accept="image/*" id="clPhotoIn"></label>
-    <input class="cl-namein" id="clNameIn" value="${esc(p.name==='You'?'':p.name)}" placeholder="Your name" maxlength="30" aria-label="Your name"><span class="cl-k">${esc(p.role||'Photographer')} · since ${MON[since.getMonth()]} ${since.getFullYear()}</span></div>
-  <div class="cl-stats3"><div><b>${shoots}</b><span>Shoots done</span></div><div><b>${edits}</b><span>Edits delivered</span></div><div><b>${rate?inrS(rate):'–'}</b><span>Avg. rate</span></div></div>
+    <input class="cl-namein" id="clNameIn" value="${esc(p.name==='You'?'':p.name)}" placeholder="Your name" maxlength="30" aria-label="Your name">
+    <input class="cl-rolein" id="clRoleIn" value="${esc(p.role||'')}" placeholder="Your role" maxlength="40" aria-label="Your role"></div>
+  <div class="cl-stats4"><div><b>${st.days}</b><span>${st.days===1?'Day':'Days'} on Callsheet</span></div><div><b>${st.shoots}</b><span>Shoots done</span></div><div><b>${st.edits}</b><span>Edits delivered</span></div><div><b>${st.upcoming}</b><span>Shoots coming up</span></div></div>
+  <p class="cl-k" style="text-align:center;margin:-2px 0 14px">Joined on ${fmtLong(st.since)}</p>
   <div class="cl-list">
     <button class="cl-row" data-c="team"><span class="cl-ico shoot">${ic('users')}</span><span class="cl-m"><b>Team</b><span>${S.team.length-1} people you work with</span></span>${ic('chev','cl-chev')}</button>
     <button class="cl-row" data-c="clients"><span class="cl-ico edit">${ic('star')}</span><span class="cl-m"><b>Clients</b><span>${allClients().length} clients</span></span>${ic('chev','cl-chev')}</button>
@@ -183,7 +182,7 @@ appC.addEventListener('change',e=>{
     rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),z=240,k=Math.max(z/img.width,z/img.height);c.width=c.height=z;c.getContext('2d').drawImage(img,(z-img.width*k)/2,(z-img.height*k)/2,img.width*k,img.height*k);
       me().photo=c.toDataURL('image/jpeg',.82);renderSheetC();renderC(true);save();toast(appC,'Photo updated')};img.src=rd.result};rd.readAsDataURL(e.target.files[0])}
 });
-appC.addEventListener('input',e=>{if(e.target.id==='clNameIn'){const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const b=$('.cl-me',appC);if(b&&!p.photo)b.textContent=p.ini}});
+appC.addEventListener('input',e=>{if(e.target.id==='clRoleIn')setRole(e.target.value);if(e.target.id==='clNameIn'){setName(e.target.value);const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const b=$('.cl-me',appC);if(b&&!p.photo)b.textContent=p.ini}});
 function payOutC(x){
   const o=$('#payOut');if(!o)return;const bal=x.fee-x.paid,p=C.pay;
   o.innerHTML=`<div class="cl-amtin">₹<input id="payAmt" inputmode="numeric" value="${p.amt}" aria-label="Amount"></div>

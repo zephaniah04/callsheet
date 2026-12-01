@@ -1,0 +1,11 @@
+/* ===== Android app (www/index.html): the phone frame becomes the whole screen ===== */
+html.native,html.native body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html.native body::before{display:none}
+html.native .top,html.native .notes{display:none}
+html.native main,html.native .view{height:100%}
+html.native .stage{display:block;height:100%;padding:0;max-width:none}
+html.native .phone{width:100%;max-width:none;height:100%;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;position:static}
+html.native .host,html.native .app{border-radius:0;box-shadow:none}
+html.native .status{display:none}
+html.native .scr{top:0;padding-top:10px}
+html.native .pk{padding-top:40px}

@@ -22,15 +22,26 @@
         <div class="fx"></div>
       </div>
       <div class="pk" id="picker" hidden>
-        <span class="pk-logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
-        <h2>Welcome to Callsheet</h2>
-        <p>Shoots, edits and payments in one place. How would you like the app to look?</p>
-        <div class="pk-opts">
-          <button class="pk-opt" data-pick="clean"><span class="pk-mini c"><i></i><i></i><i></i></span><span><b>Clean</b><span>Calm and simple. Lists, a calendar and your money at a glance.</span></span></button>
-          <button class="pk-opt" data-pick="quest"><span class="pk-mini q"><i></i><i></i><i></i></span><span><b>Quest</b><span>Your season as a game. Earn XP, beat edit bosses, collect bounties.</span></span></button>
+        <div class="pk-step" id="pkStep1">
+          <span class="pk-logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
+          <h2>Welcome to Callsheet</h2>
+          <p>Shoots, edits and payments in one place. How would you like the app to look?</p>
+          <div class="pk-opts">
+            <button class="pk-opt" data-pick="clean"><span class="pk-mini c"><i></i><i></i><i></i></span><span><b>Clean</b><span>Calm and simple. Lists, a calendar and your money at a glance.</span></span></button>
+            <button class="pk-opt" data-pick="quest"><span class="pk-mini q"><i></i><i></i><i></i></span><span><b>Quest</b><span>Your season as a game. Earn XP, beat edit bosses, collect bounties.</span></span></button>
+          </div>
+          <button class="pk-go" id="pkGo" disabled>Continue</button>
+          <small>You can switch any time in Settings → Appearance. Your data stays the same.</small>
         </div>
-        <button class="pk-go" id="pkGo" disabled>Continue</button>
-        <small>You can switch any time in Settings → Appearance. Your data stays the same.</small>
+        <form class="pk-step" id="pkStep2" hidden autocomplete="off">
+          <span class="pk-dots" aria-hidden="true"><i></i><i class="on"></i></span>
+          <h2>About you</h2>
+          <p>Callsheet counts your shoots, edits and days from today.</p>
+          <label class="pk-f"><span>Your name</span><input id="pkName" maxlength="30" placeholder="Type your name" enterkeyhint="next"></label>
+          <label class="pk-f"><span>Your role</span><input id="pkRole" maxlength="40" placeholder="Shooter, editor, both… in your words" enterkeyhint="done"></label>
+          <button type="submit" class="pk-go" id="pkStart" disabled>Start</button>
+          <button type="button" class="pk-back" id="pkBack">Back</button>
+        </form>
       </div>
     </div></div>
     <aside class="notes">

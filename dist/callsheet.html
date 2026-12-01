@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAFAF9">
 <title>Callsheet</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -422,6 +423,9 @@ td:first-child{font-weight:700;white-space:nowrap}
 .q-back .ic{width:16px;height:16px}
 .qa .qt-tab{color:#fff}
 .qa .q-person .av{display:inline-grid;place-items:center;color:#fff;font:800 13px/1 var(--b-font);white-space:normal;overflow:visible}
+.q-rolein{font:600 14px/1.2 var(--q-text);color:var(--q-ink2);text-align:center;border:0;border-bottom:2px dashed transparent;background:none;padding:2px 4px;width:min(240px,100%)}
+.q-rolein:focus{outline:none;border-bottom-color:var(--q-pink)}
+.q-stats.four{grid-template-columns:1fr 1fr}
 /* ================= CALLSHEET CLEAN =================
    Voice   calm, everyday work tool. One job per screen.
    Surface near-white ground, white cards with a hairline border. No glows, no drop shadows.
@@ -668,12 +672,29 @@ button.cl-card:active,button.cl-row:active{background:var(--c-surface2)}
 .cl-pick button.on{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-bg)}
 .cl .toast{background:var(--c-ink);color:var(--c-bg);top:auto;bottom:100px;font-weight:600;box-shadow:none}
 .cl-foot{font-size:12.5px;color:var(--c-ink2);margin:0;line-height:1.45}
+.cl-rolein{font-family:inherit;font-size:13.5px;font-weight:500;text-align:center;border:0;border-bottom:1px dashed transparent;background:none;color:var(--c-ink2);padding:2px 4px;width:min(240px,100%)}
+.cl-rolein:focus{outline:none;border-bottom-color:var(--c-pri)}
+.cl-rolein::placeholder{color:var(--c-ink3)}
+.cl-stats4{display:grid;grid-template-columns:1fr 1fr;background:var(--c-surface);border:1px solid var(--c-line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.cl-stats4 div{display:grid;justify-items:center;gap:2px;padding:14px 6px;text-align:center}
+.cl-stats4 div:nth-child(even){border-left:1px solid var(--c-line)}
+.cl-stats4 div:nth-child(n+3){border-top:1px solid var(--c-line)}
+.cl-stats4 b{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cl-stats4 span{font-size:12px;color:var(--c-ink2)}
 /* ===== one app: host, picker, settings ===== */
 .host{position:relative;width:100%;height:100%;border-radius:45px;overflow:hidden;isolation:isolate}
 .host>.app{position:absolute;inset:0;border-radius:0}
 @media (max-width:860px){.host{border-radius:38px}}
 @media (max-width:440px){.host{border-radius:30px;box-shadow:0 0 0 1px var(--line)}.host>.app{box-shadow:none}}
-.pk{position:absolute;inset:0;z-index:90;background:#FAFAF9;color:#18181B;font-family:"Inter",system-ui,sans-serif;display:flex;flex-direction:column;padding:70px 20px 28px;gap:14px;overflow-y:auto}
+.pk{position:absolute;inset:0;z-index:90;background:#FAFAF9;color:#18181B;font-family:"Inter",system-ui,sans-serif;display:flex;flex-direction:column;padding:70px 20px 28px;overflow-y:auto}
+.pk-step{display:flex;flex-direction:column;gap:14px;flex:1;margin:0}
+.pk-f{display:grid;gap:6px;margin-top:4px}
+.pk-f span{font-size:13px;font-weight:600;color:#3F3F46}
+.pk-f input{font:500 17px/1.3 "Inter",system-ui,sans-serif;color:#18181B;background:#fff;border:2px solid #ECECE9;border-radius:14px;padding:14px;outline:none;width:100%}
+.pk-f input:focus{border-color:#4B4DED;box-shadow:0 0 0 4px rgba(75,77,237,.15)}
+.pk-f input::placeholder{color:#A1A1AA}
+.pk-back{border:0;background:none;color:#6B6B73;font:600 15px/1 "Inter",system-ui,sans-serif;padding:8px}
+.pk-dots{display:flex;gap:6px}.pk-dots i{width:22px;height:5px;border-radius:9px;background:#E4E4E7}.pk-dots i.on{background:#4B4DED}
 .pk-logo{width:52px;height:52px;border-radius:16px;background:#18181B;color:#fff;display:grid;place-items:center}
 .pk-logo .ic{width:28px;height:28px}
 .pk h2{margin:6px 0 0;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
@@ -727,6 +748,31 @@ button.cl-card:active,button.cl-row:active{background:var(--c-surface2)}
 .qa .ms-thumb{background:linear-gradient(#FFD36B,#FFB627);box-shadow:inset 0 -4px 0 #D88A00}
 .qa .ms button{font:18px/1 var(--q-display);letter-spacing:.04em;color:#fff;padding:14px 0 11px}
 .qa .ms button.on{color:var(--q-ink)}
+
+/* update prompt (both modes) */
+.upd{position:absolute;inset:0;z-index:95;background:rgba(10,12,20,.5);display:grid;place-items:center;padding:24px;animation:fade .2s ease}
+.upd-card{width:min(340px,100%);background:#fff;color:#18181B;border-radius:24px;padding:24px 20px 14px;display:grid;justify-items:center;gap:8px;text-align:center;font-family:"Inter",system-ui,sans-serif;box-shadow:0 20px 50px -10px rgba(0,0,0,.4)}
+.upd-ico{width:52px;height:52px;border-radius:16px;background:#4B4DED;color:#fff;display:grid;place-items:center;margin-bottom:4px}
+.upd-ico .ic{width:26px;height:26px}
+.upd-card b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.upd-card p{margin:0 0 8px;color:#6B6B73;font-size:14px;line-height:1.45}
+.upd-go{width:100%;border:0;border-radius:14px;padding:14px;font:600 16px/1 "Inter",system-ui,sans-serif;background:#4B4DED;color:#fff}
+.upd-later{border:0;background:none;color:#6B6B73;font:600 15px/1 "Inter",system-ui,sans-serif;padding:12px}
+.upd.q .upd-card{border:3px solid #1B2157;box-shadow:0 6px 0 #1B2157;color:#1B2157}
+.upd.q .upd-card b{font:24px/1 "Luckiest Guy","Lilita One",system-ui,sans-serif;letter-spacing:.03em;font-weight:400}
+.upd.q .upd-ico{background:#FFC531;color:#1B2157;border:2.5px solid #1B2157}
+.upd.q .upd-go{background:#4BD866;color:#1B2157;border:2.5px solid #1B2157;box-shadow:0 4px 0 #1B2157;font:20px/1 "Luckiest Guy","Lilita One",system-ui,sans-serif;letter-spacing:.04em}
+/* ===== Android app (www/index.html): the phone frame becomes the whole screen ===== */
+html.native,html.native body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html.native body::before{display:none}
+html.native .top,html.native .notes{display:none}
+html.native main,html.native .view{height:100%}
+html.native .stage{display:block;height:100%;padding:0;max-width:none}
+html.native .phone{width:100%;max-width:none;height:100%;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;position:static}
+html.native .host,html.native .app{border-radius:0;box-shadow:none}
+html.native .status{display:none}
+html.native .scr{top:0;padding-top:10px}
+html.native .pk{padding-top:40px}
 </style></head><body>
 <header class="top">
   <div class="wrap top-in">
@@ -752,15 +798,26 @@ button.cl-card:active,button.cl-row:active{background:var(--c-surface2)}
         <div class="fx"></div>
       </div>
       <div class="pk" id="picker" hidden>
-        <span class="pk-logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
-        <h2>Welcome to Callsheet</h2>
-        <p>Shoots, edits and payments in one place. How would you like the app to look?</p>
-        <div class="pk-opts">
-          <button class="pk-opt" data-pick="clean"><span class="pk-mini c"><i></i><i></i><i></i></span><span><b>Clean</b><span>Calm and simple. Lists, a calendar and your money at a glance.</span></span></button>
-          <button class="pk-opt" data-pick="quest"><span class="pk-mini q"><i></i><i></i><i></i></span><span><b>Quest</b><span>Your season as a game. Earn XP, beat edit bosses, collect bounties.</span></span></button>
+        <div class="pk-step" id="pkStep1">
+          <span class="pk-logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
+          <h2>Welcome to Callsheet</h2>
+          <p>Shoots, edits and payments in one place. How would you like the app to look?</p>
+          <div class="pk-opts">
+            <button class="pk-opt" data-pick="clean"><span class="pk-mini c"><i></i><i></i><i></i></span><span><b>Clean</b><span>Calm and simple. Lists, a calendar and your money at a glance.</span></span></button>
+            <button class="pk-opt" data-pick="quest"><span class="pk-mini q"><i></i><i></i><i></i></span><span><b>Quest</b><span>Your season as a game. Earn XP, beat edit bosses, collect bounties.</span></span></button>
+          </div>
+          <button class="pk-go" id="pkGo" disabled>Continue</button>
+          <small>You can switch any time in Settings → Appearance. Your data stays the same.</small>
         </div>
-        <button class="pk-go" id="pkGo" disabled>Continue</button>
-        <small>You can switch any time in Settings → Appearance. Your data stays the same.</small>
+        <form class="pk-step" id="pkStep2" hidden autocomplete="off">
+          <span class="pk-dots" aria-hidden="true"><i></i><i class="on"></i></span>
+          <h2>About you</h2>
+          <p>Callsheet counts your shoots, edits and days from today.</p>
+          <label class="pk-f"><span>Your name</span><input id="pkName" maxlength="30" placeholder="Type your name" enterkeyhint="next"></label>
+          <label class="pk-f"><span>Your role</span><input id="pkRole" maxlength="40" placeholder="Shooter, editor, both… in your words" enterkeyhint="done"></label>
+          <button type="submit" class="pk-go" id="pkStart" disabled>Start</button>
+          <button type="button" class="pk-back" id="pkBack">Back</button>
+        </form>
       </div>
     </div></div>
     <aside class="notes">
@@ -790,6 +847,7 @@ button.cl-card:active,button.cl-row:active{background:var(--c-surface2)}
   </div>
 </section>
 </main>
+<script>window.CALLSHEET={version:"1.0.0",repo:"zephaniah04/callsheet",native:false};</script>
 <script>
 (()=>{
 /* ---------- helpers ---------- */
@@ -886,6 +944,18 @@ function seed(){
   };
 }
 seed();
+/* A real install starts empty: just you, no demo shoots. Badges start locked. */
+function freshStore(){
+  const badges=S.badges.map(b=>({...b,got:false}));
+  S={xp:0,streak:0,
+    team:[{id:'me',name:'You',role:'',ini:'YO',h:38,wk:0,xp:0}],
+    shoots:[],edits:[],payments:[],clients:[],profile:null,badges,
+    dailies:[
+      {t:'Back up today\'s cards to the drive',xp:10,d:false},
+      {t:'Reply to one client message',xp:10,d:false},
+      {t:'Chase one pending payment',xp:10,d:false},
+    ]};
+}
 const uid=()=>'x'+Math.random().toString(36).slice(2,8);
 const person=id=>S.team.find(t=>t.id===id);
 const upcoming=()=>S.shoots.filter(s=>s.date>=T0).sort((a,b)=>a.date-b.date);
@@ -1269,22 +1339,21 @@ function allClients(){ensureExtras();const m=new Map();
   S.clients.forEach(c=>{const k=c.name.toLowerCase();if(m.has(k)){const x=m.get(k);x.phone=x.phone||c.phone}else m.set(k,{name:c.name,phone:c.phone,jobs:0,manual:true})});
   return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name))}
 function profileA(){
-  ensureExtras();const p=me(),since=S.profile.since;
-  const shoots=S.shoots.filter(s=>s.crew.includes('me')&&s.date<new Date()&&s.date>=since).length;
-  const edits=S.edits.filter(e=>e.editor==='me'&&e.stage===5).length;
-  const mine=S.shoots.filter(s=>s.crew.includes('me')&&s.fee),rate=mine.length?Math.round(mine.reduce((a,s)=>a+s.fee,0)/mine.length):0;
+  const p=me(),st=myStats();
   return `<div class="grab"></div>
   <div class="q-prof">
     <label class="q-photo" style="${p.photo?`background-image:url(${p.photo});color:transparent`:''}" aria-label="Change photo">${esc(p.ini)}<span class="cam">${ic('camera')}</span><input type="file" accept="image/*" id="qPhotoIn"></label>
     <input class="q-namein" id="qNameIn" value="${esc(p.name==='You'?'':p.name)}" placeholder="Your name" aria-label="Your name" maxlength="30">
+    <input class="q-rolein" id="qRoleIn" value="${esc(p.role||'')}" placeholder="Your role" aria-label="Your role" maxlength="40">
     <span class="q-chip gold">Lv ${lvl(S.xp)} · ${rank(lvl(S.xp))}</span>
   </div>
-  <div class="q-stats">
-    <div class="q-stat"><b>${shoots}</b><span>Shoots done</span></div>
-    <div class="q-stat"><b>${edits}</b><span>Edits delivered</span></div>
-    <div class="q-stat"><b>${rate?inrS(rate):'–'}</b><span>Avg. rate</span></div>
+  <div class="q-stats four">
+    <div class="q-stat"><b>${st.days}</b><span>${st.days===1?'Day':'Days'} on Callsheet</span></div>
+    <div class="q-stat"><b>${st.shoots}</b><span>Shoots done</span></div>
+    <div class="q-stat"><b>${st.edits}</b><span>Edits delivered</span></div>
+    <div class="q-stat"><b>${st.upcoming}</b><span>Shoots coming up</span></div>
   </div>
-  <p class="qa-foot" style="text-align:center;margin:-4px 0 16px">Counting since you joined on ${fmtD(since)}</p>
+  <p class="qa-foot" style="text-align:center;margin:-4px 0 16px">Joined on ${fmtLong(st.since)}</p>
   <button class="q-link" data-a="team"><span class="ico" style="background:var(--q-blue);color:#fff">${ic('users')}</span><span><b>My team</b><span>${S.team.length-1} people you work with</span></span>${ic('chev')}</button>
   <button class="q-link" data-a="clients"><span class="ico" style="background:var(--q-pink);color:#fff">${ic('star')}</span><span><b>My clients</b><span>${allClients().length} clients</span></span>${ic('chev')}</button>
   <button class="q-link" data-a="settings"><span class="ico" style="background:var(--q-gold);color:var(--q-ink)">${ic('gear')}</span><span><b>Settings</b><span>Appearance and data</span></span>${ic('chev')}</button>`;
@@ -1313,7 +1382,7 @@ appA.addEventListener('change',e=>{
     rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=240,k=Math.max(s/img.width,s/img.height);c.width=c.height=s;const x=c.getContext('2d');x.drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);
       me().photo=c.toDataURL('image/jpeg',.82);renderSheetA();renderA(true);save();toast(appA,'Photo updated')};img.src=rd.result};rd.readAsDataURL(f)}
 });
-appA.addEventListener('input',e=>{if(e.target.id==='qNameIn'){const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const av=$('.qh-me',appA);if(av&&!p.photo)av.textContent=p.ini}});
+appA.addEventListener('input',e=>{if(e.target.id==='qRoleIn')setRole(e.target.value);if(e.target.id==='qNameIn'){setName(e.target.value);const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const av=$('.qh-me',appA);if(av&&!p.photo)av.textContent=p.ini}});
 /* ================= CALLSHEET CLEAN: views, sheets, actions =================
    Reads and writes the shared store S. Home shows one thing per section; Calendar is a month grid plus a day agenda. */
 Object.assign(IC,{
@@ -1465,14 +1534,13 @@ function renderSheetC(first){
 }
 /* ---------- profile: about you, stats, then one button per area ---------- */
 function profileC(){
-  const p=me(),since=S.profile.since;
-  const shoots=S.shoots.filter(s=>s.crew.includes('me')&&s.date<new Date()&&s.date>=since).length;
-  const edits=S.edits.filter(e=>e.editor==='me'&&e.stage===5).length;
-  const mine=S.shoots.filter(s=>s.crew.includes('me')&&s.fee),rate=mine.length?Math.round(mine.reduce((a,s)=>a+s.fee,0)/mine.length):0;
+  const p=me(),st=myStats();
   return `<div class="grab"></div>
   <div class="cl-prof"><label class="cl-photo" style="${p.photo?`background-image:url(${p.photo});color:transparent`:''}" aria-label="Change photo">${esc(p.ini)}<span class="cam">${ic('camera')}</span><input type="file" accept="image/*" id="clPhotoIn"></label>
-    <input class="cl-namein" id="clNameIn" value="${esc(p.name==='You'?'':p.name)}" placeholder="Your name" maxlength="30" aria-label="Your name"><span class="cl-k">${esc(p.role||'Photographer')} · since ${MON[since.getMonth()]} ${since.getFullYear()}</span></div>
-  <div class="cl-stats3"><div><b>${shoots}</b><span>Shoots done</span></div><div><b>${edits}</b><span>Edits delivered</span></div><div><b>${rate?inrS(rate):'–'}</b><span>Avg. rate</span></div></div>
+    <input class="cl-namein" id="clNameIn" value="${esc(p.name==='You'?'':p.name)}" placeholder="Your name" maxlength="30" aria-label="Your name">
+    <input class="cl-rolein" id="clRoleIn" value="${esc(p.role||'')}" placeholder="Your role" maxlength="40" aria-label="Your role"></div>
+  <div class="cl-stats4"><div><b>${st.days}</b><span>${st.days===1?'Day':'Days'} on Callsheet</span></div><div><b>${st.shoots}</b><span>Shoots done</span></div><div><b>${st.edits}</b><span>Edits delivered</span></div><div><b>${st.upcoming}</b><span>Shoots coming up</span></div></div>
+  <p class="cl-k" style="text-align:center;margin:-2px 0 14px">Joined on ${fmtLong(st.since)}</p>
   <div class="cl-list">
     <button class="cl-row" data-c="team"><span class="cl-ico shoot">${ic('users')}</span><span class="cl-m"><b>Team</b><span>${S.team.length-1} people you work with</span></span>${ic('chev','cl-chev')}</button>
     <button class="cl-row" data-c="clients"><span class="cl-ico edit">${ic('star')}</span><span class="cl-m"><b>Clients</b><span>${allClients().length} clients</span></span>${ic('chev','cl-chev')}</button>
@@ -1499,7 +1567,7 @@ appC.addEventListener('change',e=>{
     rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),z=240,k=Math.max(z/img.width,z/img.height);c.width=c.height=z;c.getContext('2d').drawImage(img,(z-img.width*k)/2,(z-img.height*k)/2,img.width*k,img.height*k);
       me().photo=c.toDataURL('image/jpeg',.82);renderSheetC();renderC(true);save();toast(appC,'Photo updated')};img.src=rd.result};rd.readAsDataURL(e.target.files[0])}
 });
-appC.addEventListener('input',e=>{if(e.target.id==='clNameIn'){const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const b=$('.cl-me',appC);if(b&&!p.photo)b.textContent=p.ini}});
+appC.addEventListener('input',e=>{if(e.target.id==='clRoleIn')setRole(e.target.value);if(e.target.id==='clNameIn'){setName(e.target.value);const p=me(),v=e.target.value.trim();p.name=v||'You';p.ini=v?initialsOf(v):'YO';const b=$('.cl-me',appC);if(b&&!p.photo)b.textContent=p.ini}});
 function payOutC(x){
   const o=$('#payOut');if(!o)return;const bal=x.fee-x.paid,p=C.pay;
   o.innerHTML=`<div class="cl-amtin">₹<input id="payAmt" inputmode="numeric" value="${p.amt}" aria-label="Amount"></div>
@@ -1550,6 +1618,95 @@ appC.addEventListener('click',ev=>{
   else if(a==='paysave'){const x=findItem(id),amt=Math.min(C.pay.amt,x.fee-x.paid);x.paid+=amt;S.payments.push({id:uid(),ref:x.id,client:x.client,label:x.type||x.title,amount:amt,date:new Date(T0),method:C.pay.method});closeSheetC();renderC(true);toast(appC,`${inr(amt)} recorded`)}
   else if(a==='toast')toast(appC,el.dataset.t);
 });
+/* ================= FIRST OPEN: appearance, then your name and role ================= */
+let pendingMode=null;
+function showPicker(step,m){
+  pendingMode=m||pendingMode;
+  closeSheetA();closeSheetC();$('#appA').hidden=true;$('#appC').hidden=true;
+  $('#pkStep1').hidden=step!==1;$('#pkStep2').hidden=step!==2;$('#picker').hidden=false;$('#picker').scrollTop=0;
+  if(step===1){document.querySelectorAll('.pk-opt').forEach(b=>b.classList.toggle('on',b.dataset.pick===pendingMode));$('#pkGo').disabled=!pendingMode;if(pendingMode)$('#pkGo').dataset.m=pendingMode;else delete $('#pkGo').dataset.m}
+  if(step===2){const p=me();$('#pkName').value=S.profile&&S.profile.name||(p.name!=='You'?p.name:'');$('#pkRole').value=S.profile&&S.profile.role||p.role||'';pkCheck()}
+}
+const onboarded=()=>!!(S.profile&&S.profile.onboarded);
+function pkCheck(){$('#pkStart').disabled=!($('#pkName').value.trim()&&$('#pkRole').value.trim())}
+function finishOnboarding(){
+  const name=$('#pkName').value.trim(),role=$('#pkRole').value.trim();if(!name||!role)return;
+  const p=me();p.name=name;p.ini=initialsOf(name);p.role=role;
+  // the first-open date is kept forever: stats count from it
+  const since=S.profile&&S.profile.onboarded&&S.profile.since?S.profile.since:new Date();
+  S.profile={...(S.profile||{}),since,firstOpen:since,name,role,onboarded:true};
+  save();setMode(pendingMode||'clean',false);
+  toast(mode==='quest'?appA:appC,`Welcome, ${name.split(' ')[0]}`);
+}
+$('#pkStep2').addEventListener('input',pkCheck);
+$('#pkStep2').addEventListener('submit',e=>{e.preventDefault();
+  if(document.activeElement===$('#pkName')&&!$('#pkRole').value.trim()){$('#pkRole').focus();return}
+  finishOnboarding()});
+$('#pkBack').addEventListener('click',()=>showPicker(1));
+
+/* ================= YOUR STATS (Profile, both modes) ================= */
+function myStats(){
+  ensureExtras();
+  const since=S.profile.since,now=new Date(),d0=new Date(since);d0.setHours(0,0,0,0);
+  const today=new Date();today.setHours(0,0,0,0);
+  return {
+    since,
+    days:Math.max(1,Math.round((today-d0)/DAY)+1),
+    shoots:S.shoots.filter(s=>s.date<now).length,
+    upcoming:S.shoots.filter(s=>s.date>=now).length,
+    edits:S.edits.filter(e=>e.stage===5).length,
+    editing:S.edits.filter(e=>e.stage<5).length,
+  };
+}
+const fmtLong=x=>`${x.getDate()} ${MON[x.getMonth()]} ${x.getFullYear()}`;
+// role is free text, typed by you; saved as you type
+function setRole(v){const p=me();p.role=v.trim();ensureExtras();S.profile.role=p.role}
+function setName(v){ensureExtras();const t=v.trim();if(t)S.profile.name=t}
+/* ================= UPDATES: compare with the latest GitHub release ================= */
+const CS=window.CALLSHEET||{version:'0.0.0',repo:'zephaniah04/callsheet',native:false};
+const RELEASES=`https://github.com/${CS.repo}/releases/latest`;
+const UPD={state:'idle',latest:null};
+const verParts=v=>String(v||'').trim().replace(/^v/i,'').split(/[.\-+]/).slice(0,3).map(n=>parseInt(n,10)||0);
+function isNewer(a,b){const x=verParts(a),y=verParts(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
+function openUrl(u){
+  const B=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser;
+  if(CS.native&&B)B.open({url:u}).catch(()=>{location.href=u});
+  else window.open(u,'_blank','noopener');
+}
+async function checkUpdate(manual){
+  UPD.state='checking';refreshUpdRow();
+  try{
+    const r=await fetch(`https://api.github.com/repos/${CS.repo}/releases/latest`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    UPD.latest={tag:j.tag_name,url:j.html_url||RELEASES,name:j.name||j.tag_name};
+    UPD.state=isNewer(j.tag_name,CS.version)?'new':'same';
+  }catch(e){UPD.state='offline'}
+  refreshUpdRow();
+  if(UPD.state==='new')showUpdate();
+  else if(manual)toast(mode==='quest'?appA:appC,UPD.state==='same'?'You have the latest version':'Could not check. Are you online?');
+}
+function showUpdate(){
+  if($('#updBox'))return;
+  const v=String(UPD.latest.tag).replace(/^v/i,'');
+  const el=document.createElement('div');el.id='updBox';el.className=`upd ${mode==='quest'?'q':''}`;
+  el.innerHTML=`<div class="upd-card" role="dialog" aria-modal="true" aria-labelledby="updT">
+    <span class="upd-ico">${ic('bolt')}</span>
+    <b id="updT">Update available</b>
+    <p>Callsheet ${esc(v)} is ready. You have ${esc(CS.version)}. Download the new APK and install it over this one. Your shoots, edits and payments stay on your phone.</p>
+    <button class="upd-go" data-upd="go">Update</button>
+    <button class="upd-later" data-upd="later">Later</button></div>`;
+  $('#host').appendChild(el);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-upd]');if(!b)return;
+  const a=b.dataset.upd;
+  if(a==='go'){openUrl(UPD.latest&&UPD.latest.url||RELEASES);$('#updBox')&&$('#updBox').remove()}
+  else if(a==='later')$('#updBox')&&$('#updBox').remove();
+  else if(a==='check'){if(UPD.state==='new')showUpdate();else checkUpdate(true)}
+});
+const updLabel=()=>UPD.state==='checking'?'Checking…':UPD.state==='new'&&UPD.latest?`Version ${String(UPD.latest.tag).replace(/^v/i,'')} is ready`:UPD.state==='same'?'Up to date':'Tap to check';
+function refreshUpdRow(){document.querySelectorAll('.upd-state').forEach(e=>e.textContent=updLabel())}
 /* ================= ONE APP: shared store, modes, settings ================= */
 const KEY='callsheet.one.v1', MKEY='callsheet.mode';
 function syncPayments(){
@@ -1557,15 +1714,30 @@ function syncPayments(){
   moneyItems().forEach(i=>{const logged=S.payments.filter(p=>p.ref===i.id).reduce((a,p)=>a+p.amount,0);
     if(i.paid>logged)S.payments.push({id:uid(),ref:i.id,client:i.client,label:i.label,amount:i.paid-logged,date:new Date(T0),method:'UPI'})});
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S,function(k,v){return this[k] instanceof Date?{__d:this[k].getTime()}:v}))}catch(e){}}
-function loadSaved(){try{const raw=localStorage.getItem(KEY);if(!raw)return false;const x=JSON.parse(raw,(k,v)=>v&&typeof v==='object'&&'__d' in v?new Date(v.__d):v);if(!x||!x.shoots)return false;S=x;return true}catch(e){return false}}
+/* Saving: every change goes to the WebView's storage and, in the Android app, also to the
+   app's own preferences (SharedPreferences). Both live in the app's data, which Android keeps
+   when you install a newer APK over this one (same app id, same signing key). */
+const Prefs=()=>CS.native&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Preferences;
+function mirror(key,val){const P=Prefs();if(P)P.set({key,value:val}).catch(()=>{})}
+function save(){try{const raw=JSON.stringify(S,function(k,v){return this[k] instanceof Date?{__d:this[k].getTime()}:v});localStorage.setItem(KEY,raw);mirror(KEY,raw)}catch(e){}}
+function loadRaw(raw){try{if(!raw)return false;const x=JSON.parse(raw,(k,v)=>v&&typeof v==='object'&&'__d' in v?new Date(v.__d):v);if(!x||!x.shoots)return false;S=x;return true}catch(e){return false}}
+function loadSaved(){try{return loadRaw(localStorage.getItem(KEY))}catch(e){return false}}
 const getMode=()=>{try{return localStorage.getItem(MKEY)}catch(e){return null}};
-const putMode=m=>{try{localStorage.setItem(MKEY,m)}catch(e){}};
+const putMode=m=>{try{localStorage.setItem(MKEY,m)}catch(e){}mirror(MKEY,m)};
+// if the WebView storage was wiped, bring data back from the app preferences
+async function restoreFromPrefs(){
+  const P=Prefs();if(!P)return false;
+  try{const [d,m]=await Promise.all([P.get({key:KEY}),P.get({key:MKEY})]);
+    if(m&&m.value)try{localStorage.setItem(MKEY,m.value)}catch(e){}
+    if(d&&d.value&&loadRaw(d.value)){try{localStorage.setItem(KEY,d.value)}catch(e){}return true}}catch(e){}
+  return false;
+}
 let mode=null;
 function setMode(m,announce){
   mode=m;putMode(m);
   closeSheetA();closeSheetC();
   $('#appA').hidden=m!=='quest';$('#appC').hidden=m!=='clean';$('#picker').hidden=true;
+  const u=$('#updBox');if(u)u.classList.toggle('q',m==='quest');
   if(m==='quest'){A.tab='base';renderA();qaScr.scrollTop=0}else{C.tab='home';renderC();clScr.scrollTop=0}
   if(announce)toast(m==='quest'?appA:appC,m==='quest'?'Quest mode on':'Clean mode on');
 }
@@ -1583,7 +1755,8 @@ function switchMode(m){
 function settingsC(){
   return `<div class="grab"></div><button class="cl-back" data-c="profile">${ic('chevl')}Profile</button><div class="cl-sh"><h3>Settings</h3></div>
   <div class="cl-list"><button class="cl-row" data-c="appearance"><span class="cl-ico shoot">${ic('sun')}</span><span class="cl-m"><b>Appearance</b><span>${mode==='quest'?'Quest':'Clean'}</span></span>${ic('chev','cl-chev')}</button></div>
-  <div class="cl-h">Data</div><div class="cl-list"><div class="cl-kv"><span>Saved</span><b>On this device</b></div><div class="cl-kv"><span>Cloud sync</span><b>Comes with logins</b></div></div>`;
+  <div class="cl-h">Your data</div><div class="cl-list"><div class="cl-kv"><span>Saved</span><b>On this phone, every change</b></div><div class="cl-kv"><span>When you update</span><b>Kept</b></div><div class="cl-kv"><span>Cloud sync</span><b>Not yet</b></div></div>
+  <div class="cl-h">App</div><div class="cl-list"><div class="cl-kv"><span>Version</span><b>${esc(CS.version)}</b></div><button class="cl-row" data-upd="check"><span class="cl-ico edit">${ic('bolt')}</span><span class="cl-m"><b>Check for updates</b><span class="upd-state">${updLabel()}</span></span>${ic('chev','cl-chev')}</button></div>`;
 }
 function appearanceC(){
   return `<div class="grab"></div><button class="cl-back" data-c="settings">${ic('chevl')}Settings</button><div class="cl-sh"><h3>Appearance</h3><small>Slide to switch. Your shoots, edits and payments stay the same.</small></div>
@@ -1593,7 +1766,8 @@ function appearanceC(){
 function settingsA(){
   return `<div class="grab"></div><button class="q-back" data-a="profile">${ic('chevl')}Profile</button><div class="qa-sh"><div class="qa-k">Profile</div><div class="qa-title">Settings</div></div>
   <button class="q-link" data-a="appearance"><span class="ico" style="background:var(--q-violet);color:#fff">${ic('sun')}</span><span><b>Appearance</b><span>${mode==='quest'?'Quest':'Clean'}</span></span>${ic('chev')}</button>
-  <p class="qa-foot" style="margin-top:12px">Saved on this device. Cloud sync comes with logins.</p>`;
+  <button class="q-link" data-upd="check"><span class="ico" style="background:var(--q-green,#4BD866);color:var(--q-ink)">${ic('bolt')}</span><span><b>Check for updates</b><span class="upd-state">${updLabel()}</span></span>${ic('chev')}</button>
+  <p class="qa-foot" style="margin-top:12px">Version ${esc(CS.version)}. Everything is saved on this phone and kept when you update. Cloud sync is not on yet.</p>`;
 }
 function appearanceA(){
   return `<div class="grab"></div><button class="q-back" data-a="settings">${ic('chevl')}Settings</button><div class="qa-sh"><div class="qa-k">Settings</div><div class="qa-title">Appearance</div></div>
@@ -1607,16 +1781,27 @@ let swipeEnd=0;
 $('#host').addEventListener('click',ev=>{
   const m=ev.target.closest('[data-mode]');if(m&&Date.now()-swipeEnd>300)switchMode(m.dataset.mode);
   const p=ev.target.closest('[data-pick]');if(p){document.querySelectorAll('.pk-opt').forEach(b=>b.classList.toggle('on',b===p));$('#pkGo').disabled=false;$('#pkGo').dataset.m=p.dataset.pick}
-  if(ev.target.closest('#pkGo')&&$('#pkGo').dataset.m)setMode($('#pkGo').dataset.m,false);
+  if(ev.target.closest('#pkGo')&&$('#pkGo').dataset.m)showPicker(2,$('#pkGo').dataset.m);
+  if(!$('#picker').hidden)return;
   setTimeout(save,0);
 });
-$('#host').addEventListener('input',()=>setTimeout(save,0));
-$('#startOver').addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(MKEY)}catch(e){}seed();seedPayments();mode=null;closeSheetA();closeSheetC();
-  $('#appA').hidden=true;$('#appC').hidden=true;document.querySelectorAll('.pk-opt').forEach(b=>b.classList.remove('on'));$('#pkGo').disabled=true;delete $('#pkGo').dataset.m;$('#picker').hidden=false});
+$('#host').addEventListener('input',e=>{if(e.target.closest('#picker'))return;setTimeout(save,0)});
+$('#startOver').addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(MKEY)}catch(e){}seed();seedPayments();mode=null;pendingMode=null;showPicker(1)});
 const tick=()=>{const n=new Date(),s=`${n.getHours()%12||12}:${String(n.getMinutes()).padStart(2,'0')}`;document.querySelectorAll('.clk').forEach(e=>e.textContent=s)};
 tick();setInterval(tick,30000);
-if(!loadSaved()){seed();seedPayments()}
-const m0=getMode();
-if(m0==='quest'||m0==='clean')setMode(m0,false);else $('#picker').hidden=false;
+async function boot(){
+  let ok=loadSaved();
+  if(!ok&&CS.native)ok=await restoreFromPrefs();
+  if(!ok){if(CS.native)freshStore();else{seed();seedPayments()}}
+  if(!S.payments)S.payments=[];
+  const m0=getMode(),has=m0==='quest'||m0==='clean';
+  if(has&&(onboarded()||!CS.native&&S.team.find(t=>t.id==='me'&&t.name!=='You')))setMode(m0,false);
+  else if(has)showPicker(2,m0);
+  else showPicker(1);
+  if(!ok)save();
+  // check GitHub for a newer release once the app is on screen
+  setTimeout(()=>checkUpdate(false),1200);
+}
+boot();
 })();
 </script></body></html>

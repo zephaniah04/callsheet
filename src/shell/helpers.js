@@ -93,6 +93,18 @@ function seed(){
   };
 }
 seed();
+/* A real install starts empty: just you, no demo shoots. Badges start locked. */
+function freshStore(){
+  const badges=S.badges.map(b=>({...b,got:false}));
+  S={xp:0,streak:0,
+    team:[{id:'me',name:'You',role:'',ini:'YO',h:38,wk:0,xp:0}],
+    shoots:[],edits:[],payments:[],clients:[],profile:null,badges,
+    dailies:[
+      {t:'Back up today\'s cards to the drive',xp:10,d:false},
+      {t:'Reply to one client message',xp:10,d:false},
+      {t:'Chase one pending payment',xp:10,d:false},
+    ]};
+}
 const uid=()=>'x'+Math.random().toString(36).slice(2,8);
 const person=id=>S.team.find(t=>t.id===id);
 const upcoming=()=>S.shoots.filter(s=>s.date>=T0).sort((a,b)=>a.date-b.date);

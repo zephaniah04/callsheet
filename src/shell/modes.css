@@ -3,7 +3,15 @@
 .host>.app{position:absolute;inset:0;border-radius:0}
 @media (max-width:860px){.host{border-radius:38px}}
 @media (max-width:440px){.host{border-radius:30px;box-shadow:0 0 0 1px var(--line)}.host>.app{box-shadow:none}}
-.pk{position:absolute;inset:0;z-index:90;background:#FAFAF9;color:#18181B;font-family:"Inter",system-ui,sans-serif;display:flex;flex-direction:column;padding:70px 20px 28px;gap:14px;overflow-y:auto}
+.pk{position:absolute;inset:0;z-index:90;background:#FAFAF9;color:#18181B;font-family:"Inter",system-ui,sans-serif;display:flex;flex-direction:column;padding:70px 20px 28px;overflow-y:auto}
+.pk-step{display:flex;flex-direction:column;gap:14px;flex:1;margin:0}
+.pk-f{display:grid;gap:6px;margin-top:4px}
+.pk-f span{font-size:13px;font-weight:600;color:#3F3F46}
+.pk-f input{font:500 17px/1.3 "Inter",system-ui,sans-serif;color:#18181B;background:#fff;border:2px solid #ECECE9;border-radius:14px;padding:14px;outline:none;width:100%}
+.pk-f input:focus{border-color:#4B4DED;box-shadow:0 0 0 4px rgba(75,77,237,.15)}
+.pk-f input::placeholder{color:#A1A1AA}
+.pk-back{border:0;background:none;color:#6B6B73;font:600 15px/1 "Inter",system-ui,sans-serif;padding:8px}
+.pk-dots{display:flex;gap:6px}.pk-dots i{width:22px;height:5px;border-radius:9px;background:#E4E4E7}.pk-dots i.on{background:#4B4DED}
 .pk-logo{width:52px;height:52px;border-radius:16px;background:#18181B;color:#fff;display:grid;place-items:center}
 .pk-logo .ic{width:28px;height:28px}
 .pk h2{margin:6px 0 0;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
@@ -57,3 +65,17 @@
 .qa .ms-thumb{background:linear-gradient(#FFD36B,#FFB627);box-shadow:inset 0 -4px 0 #D88A00}
 .qa .ms button{font:18px/1 var(--q-display);letter-spacing:.04em;color:#fff;padding:14px 0 11px}
 .qa .ms button.on{color:var(--q-ink)}
+
+/* update prompt (both modes) */
+.upd{position:absolute;inset:0;z-index:95;background:rgba(10,12,20,.5);display:grid;place-items:center;padding:24px;animation:fade .2s ease}
+.upd-card{width:min(340px,100%);background:#fff;color:#18181B;border-radius:24px;padding:24px 20px 14px;display:grid;justify-items:center;gap:8px;text-align:center;font-family:"Inter",system-ui,sans-serif;box-shadow:0 20px 50px -10px rgba(0,0,0,.4)}
+.upd-ico{width:52px;height:52px;border-radius:16px;background:#4B4DED;color:#fff;display:grid;place-items:center;margin-bottom:4px}
+.upd-ico .ic{width:26px;height:26px}
+.upd-card b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.upd-card p{margin:0 0 8px;color:#6B6B73;font-size:14px;line-height:1.45}
+.upd-go{width:100%;border:0;border-radius:14px;padding:14px;font:600 16px/1 "Inter",system-ui,sans-serif;background:#4B4DED;color:#fff}
+.upd-later{border:0;background:none;color:#6B6B73;font:600 15px/1 "Inter",system-ui,sans-serif;padding:12px}
+.upd.q .upd-card{border:3px solid #1B2157;box-shadow:0 6px 0 #1B2157;color:#1B2157}
+.upd.q .upd-card b{font:24px/1 "Luckiest Guy","Lilita One",system-ui,sans-serif;letter-spacing:.03em;font-weight:400}
+.upd.q .upd-ico{background:#FFC531;color:#1B2157;border:2.5px solid #1B2157}
+.upd.q .upd-go{background:#4BD866;color:#1B2157;border:2.5px solid #1B2157;box-shadow:0 4px 0 #1B2157;font:20px/1 "Luckiest Guy","Lilita One",system-ui,sans-serif;letter-spacing:.04em}

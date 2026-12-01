@@ -65,8 +65,12 @@ jobs:
           KS_PASS: ${{ secrets.CALLSHEET_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
-            echo "::error::Add the CALLSHEET_KEYSTORE_B64 and CALLSHEET_KEYSTORE_PASSWORD secrets (Settings > Secrets and variables > Actions)."
-            exit 1
+            if [ "${{ steps.v.outputs.publish }}" = "true" ]; then
+              echo "::error::Add the CALLSHEET_KEYSTORE_B64 and CALLSHEET_KEYSTORE_PASSWORD secrets (Settings > Secrets and variables > Actions)."
+              exit 1
+            fi
+            echo "::warning::No signing secrets: building an unsigned test APK (not installable, not published)."
+            exit 0
           fi
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "CALLSHEET_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
@@ -83,7 +87,8 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk "out/Callsheet-v$V.apk"
+          A=android/app/build/outputs/apk/release
+          if [ -f "$A/app-release.apk" ]; then cp "$A/app-release.apk" "out/Callsheet-v$V.apk"; else cp "$A/app-release-unsigned.apk" "out/Callsheet-v$V-unsigned.apk"; fi
           ls -la out
 
       - uses: actions/upload-artifact@v4
